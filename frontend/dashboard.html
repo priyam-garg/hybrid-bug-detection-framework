@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Detection Framework - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🔍 Hybrid Bug Detection Framework</h2>
+            </div>
+            <div class="nav-menu">
+                <span id="usernameDisplay" class="nav-user"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Hybrid Static-Dynamic Analysis Framework</h1>
+            <p>Comprehensive bug detection through static code analysis and dynamic runtime analysis</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="static">Static Analysis</button>
+            <button class="tab-btn" data-tab="dynamic">Dynamic Analysis</button>
+            <button class="tab-btn" data-tab="hybrid">Hybrid Analysis</button>
+            <button class="tab-btn" data-tab="results">Results & Reports</button>
+        </div>
+
+        <!-- Static Analysis Tab -->
+        <div id="static-tab" class="tab-content active">
+            <div class="analysis-section">
+                <h2>Static Code Analysis</h2>
+                <p class="section-description">Analyze source code without executing it to detect potential bugs, security vulnerabilities, and code quality issues.</p>
+                
+                <div class="upload-section">
+                    <div class="input-section" style="margin-bottom: 20px;">
+                        <h3>Code Input (Alternative)</h3>
+                        <textarea id="staticCodeInput" class="code-editor" placeholder="Or paste your code here for analysis..."></textarea>
+                    </div>
+                    <div class="upload-box">
+                        <input type="file" id="staticFileInput" multiple accept=".js,.py,.java,.cpp,.c,.ts,.jsx,.tsx" style="display: none;">
+                        <label for="staticFileInput" class="upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Upload Source Code Files</span>
+                            <span class="upload-hint">Click or drag files here</span>
+                        </label>
+                    </div>
+                    <div id="staticFileList" class="file-list"></div>
+                </div>
+
+                <div class="analysis-options">
+                    <h3>Analysis Options</h3>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" checked> Security Vulnerabilities
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Code Quality Issues
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Performance Issues
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Memory Leaks
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Null Pointer Exceptions
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Type Errors
+                        </label>
+                    </div>
+                </div>
+
+                <button id="runStaticAnalysis" class="btn btn-primary btn-large">
+                    <span>🔍 Run Static Analysis</span>
+                </button>
+
+                <div id="staticResults" class="results-container" style="display: none;">
+                    <h3>Static Analysis Results</h3>
+                    <div id="staticResultsContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Analysis Tab -->
+        <div id="dynamic-tab" class="tab-content">
+            <div class="analysis-section">
+                <h2>Dynamic Runtime Analysis</h2>
+                <p class="section-description">Execute code and monitor runtime behavior to detect bugs, memory issues, and performance problems.</p>
+                
+                <div class="upload-section">
+                    <div class="input-section" style="margin-bottom: 20px;">
+                        <h3>Code Input (Alternative)</h3>
+                        <textarea id="dynamicCodeInput" class="code-editor" placeholder="Or paste your code here for analysis..."></textarea>
+                    </div>
+                    <div class="upload-box">
+                        <input type="file" id="dynamicFileInput" multiple accept=".js,.py,.java,.cpp,.c,.ts,.jsx,.tsx" style="display: none;">
+                        <label for="dynamicFileInput" class="upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Upload Source Code Files</span>
+                            <span class="upload-hint">Click or drag files here</span>
+                        </label>
+                    </div>
+                    <div id="dynamicFileList" class="file-list"></div>
+                </div>
+
+                <div class="analysis-options">
+                    <h3>Runtime Monitoring Options</h3>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" checked> Memory Usage Tracking
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Execution Time Analysis
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Exception Monitoring
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Resource Leak Detection
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> Thread Safety Analysis
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked> API Call Monitoring
+                        </label>
+                    </div>
+                </div>
+
+                <button id="runDynamicAnalysis" class="btn btn-primary btn-large">
+                    <span>⚡ Run Dynamic Analysis</span>
+                </button>
+
+                <div id="dynamicResults" class="results-container" style="display: none;">
+                    <h3>Dynamic Analysis Results</h3>
+                    <div id="dynamicResultsContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hybrid Analysis Tab -->
+        <div id="hybrid-tab" class="tab-content">
+            <div class="analysis-section">
+                <h2>Hybrid Analysis</h2>
+                <p class="section-description">Combine static and dynamic analysis for comprehensive bug detection with higher accuracy and reduced false positives.</p>
+                
+                <div class="hybrid-info">
+                    <div class="info-card">
+                        <h3>🔍 Static Analysis Phase</h3>
+                        <p>Analyzes source code structure, patterns, and potential issues without execution.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>⚡ Dynamic Analysis Phase</h3>
+                        <p>Executes code and monitors runtime behavior to catch execution-time bugs.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🔗 Correlation Engine</h3>
+                        <p>Correlates findings from both analyses to provide accurate, verified results.</p>
+                    </div>
+                </div>
+
+                <div class="upload-section">
+                    <div class="upload-box">
+                        <input type="file" id="hybridFileInput" multiple accept=".js,.py,.java,.cpp,.c,.ts,.jsx,.tsx" style="display: none;">
+                        <label for="hybridFileInput" class="upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Upload Source Code Files</span>
+                        </label>
+                    </div>
+                    <div id="hybridFileList" class="file-list"></div>
+                </div>
+
+                <button id="runHybridAnalysis" class="btn btn-primary btn-large">
+                    <span>🚀 Run Hybrid Analysis</span>
+                </button>
+
+                <div id="hybridResults" class="results-container" style="display: none;">
+                    <h3>Hybrid Analysis Results</h3>
+                    <div id="hybridResultsContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div id="results-tab" class="tab-content">
+            <div class="analysis-section">
+                <h2>Analysis Results & Reports</h2>
+                <p class="section-description">View comprehensive reports of all analysis results with detailed findings and recommendations.</p>
+                
+                <div class="results-summary">
+                    <div class="summary-card critical">
+                        <div class="summary-icon">🔴</div>
+                        <div class="summary-content">
+                            <h3 id="criticalCount">0</h3>
+                            <p>Critical Issues</p>
+                        </div>
+                    </div>
+                    <div class="summary-card warning">
+                        <div class="summary-icon">🟡</div>
+                        <div class="summary-content">
+                            <h3 id="warningCount">0</h3>
+                            <p>Warnings</p>
+                        </div>
+                    </div>
+                    <div class="summary-card info">
+                        <div class="summary-icon">🔵</div>
+                        <div class="summary-content">
+                            <h3 id="infoCount">0</h3>
+                            <p>Info Messages</p>
+                        </div>
+                    </div>
+                    <div class="summary-card success">
+                        <div class="summary-icon">✅</div>
+                        <div class="summary-content">
+                            <h3 id="filesAnalyzed">0</h3>
+                            <p>Files Analyzed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="allResults" class="all-results-container">
+                    <h3>All Findings</h3>
+                    <div id="allResultsContent" class="findings-list"></div>
+                </div>
+
+                <div class="export-section">
+                    <button id="exportReport" class="btn btn-secondary">
+                        <span>📄 Export Report (PDF)</span>
+                    </button>
+                    <button id="exportJSON" class="btn btn-secondary">
+                        <span>📊 Export JSON</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

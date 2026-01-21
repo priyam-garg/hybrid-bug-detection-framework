@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Detection Framework - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>🔍 Bug Detection Framework</h1>
+                <p>Hybrid Static-Dynamic Analysis System</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+            <div class="login-divider">
+                <span>or</span>
+            </div>
+            <button id="createAccountBtn" class="btn btn-secondary btn-outline">Create New Account</button>
+            <div class="login-footer">
+                <p>Default credentials: admin / admin123</p>
+            </div>
+            
+            <!-- Registration Modal -->
+            <div id="registerModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Create New Account</h2>
+                        <button class="modal-close" id="closeModal">&times;</button>
+                    </div>
+                    <form id="registerForm" class="register-form">
+                        <div class="form-group">
+                            <label for="regUsername">Username</label>
+                            <input type="text" id="regUsername" name="regUsername" required placeholder="Choose a username" minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email (Optional)</label>
+                            <input type="email" id="regEmail" name="regEmail" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" name="regPassword" required placeholder="Create a password" minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPasswordConfirm">Confirm Password</label>
+                            <input type="password" id="regPasswordConfirm" name="regPasswordConfirm" required placeholder="Confirm your password">
+                        </div>
+                        <div id="registerErrorMessage" class="error-message"></div>
+                        <div id="registerSuccessMessage" class="success-message"></div>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>
+
+
