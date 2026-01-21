@@ -329,5 +329,6 @@ The database is created automatically on first run. Default users are initialize
 - User accounts can be created through the registration modal on the login page
 - All passwords are securely hashed using Werkzeug
 
-#   h y b r i d - b u g - d e t e c t i o n - f r a m e w o r k  
+#   h y b r i d - b u g - d e t e c t i o n - f r a m e w o r k 
+ 
  
